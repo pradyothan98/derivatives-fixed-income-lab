@@ -1,0 +1,82 @@
+{
+  "bond_risk": {
+    "price": 99.99999999999999,
+    "macaulay_years": 4.58111835318354,
+    "modified_duration": 4.491292503121118,
+    "convexity_years_squared": 23.498865382733534,
+    "dv01_exact_bump": 0.04491292730033791,
+    "dv01_derivative": 0.04491292503121117,
+    "shift_bp": 100,
+    "exact_shifted_price": 95.6239680345146,
+    "duration_estimated_price": 95.50870749687887,
+    "duration_convexity_estimated_price": 95.62620182379254,
+    "exact_pnl": -4.376031965485382
+  },
+  "yield_curve": [
+    {
+      "maturity_years": 0.5,
+      "discount_factor": 0.9852216748768434,
+      "spot_rate_nominal_sa": 0.030000000000007798,
+      "par_rate_nominal_sa": 0.030000000000007968,
+      "forward_6m_simple_annualized": 0.030000000000007798,
+      "input_price": 99.87684729064,
+      "repriced_price": 99.87684729064,
+      "repricing_error": 0.0
+    },
+    {
+      "maturity_years": 1.0,
+      "discount_factor": 0.9687519375038792,
+      "spot_rate_nominal_sa": 0.03199999999999559,
+      "par_rate_nominal_sa": 0.03198411923081,
+      "forward_6m_simple_annualized": 0.03400197044333275,
+      "input_price": 99.806154168959,
+      "repriced_price": 99.80615416895901,
+      "repricing_error": 1.4210854715202004e-14
+    },
+    {
+      "maturity_years": 1.5,
+      "discount_factor": 0.9506860936593883,
+      "spot_rate_nominal_sa": 0.034000000000001585,
+      "par_rate_nominal_sa": 0.03395503179809025,
+      "forward_6m_simple_annualized": 0.03800590744932819,
+      "input_price": 99.788681388254,
+      "repriced_price": 99.788681388254,
+      "repricing_error": 0.0
+    },
+    {
+      "maturity_years": 2.0,
+      "discount_factor": 0.9311269311295313,
+      "spot_rate_nominal_sa": 0.035999999999998256,
+      "par_rate_nominal_sa": 0.03591079243202585,
+      "forward_6m_simple_annualized": 0.042011807146701496,
+      "input_price": 99.825319728,
+      "repriced_price": 99.825319728,
+      "repricing_error": 0.0
+    },
+    {
+      "maturity_years": 2.5,
+      "discount_factor": 0.9101837550743648,
+      "spot_rate_nominal_sa": 0.038000000000000256,
+      "par_rate_nominal_sa": 0.03784947545075939,
+      "forward_6m_simple_annualized": 0.04601966567389537,
+      "input_price": 99.917069992894,
+      "repriced_price": 99.91706999289399,
+      "repricing_error": -1.4210854715202004e-14
+    },
+    {
+      "maturity_years": 3.0,
+      "discount_factor": 0.8879713821861961,
+      "spot_rate_nominal_sa": 0.03999999999999826,
+      "par_rate_nominal_sa": 0.03976917841865133,
+      "forward_6m_simple_annualized": 0.05002947917866818,
+      "input_price": 100.06502176748,
+      "repriced_price": 100.06502176748002,
+      "repricing_error": 1.4210854715202004e-14
+    }
+  ],
+  "options": {
+    "european_call": 10.440591259859085,
+    "european_put": 5.563533709930993,
+    "american_put": 6.08638274991637
+  }
+}
