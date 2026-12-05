@@ -26,6 +26,32 @@ The default five-year 4% bond at a 4% yield prices at 100. Raising yield 100 bp 
 
 Tests cover known bond and discount-factor results, invalid inputs, duration/convexity approximation, face scaling, negative rates, put-call parity including dividend yield, American exercise inequalities, expiry, deterministic volatility, and convergence to an independent benchmark. Run `python -m unittest discover -v`.
 
-## Source mapping
+## Daily addition: 2026-12-05
+
+### European Black-Scholes with dividend yield
+
+`black_scholes.black_scholes` accepts positive spot and strike, years to expiry, continuously compounded annual risk-free rate `r`, annual volatility `sigma`, and continuous dividend yield `q`. Rates and volatility use decimals. It returns the option price per underlying unit and supports European calls and puts only.
+
+For positive time and volatility, `d1 = [ln(S/K)+(r-q+sigma^2/2)*T]/(sigma*sqrt(T))` and `d2=d1-sigma*sqrt(T)`. Call value is `S*exp(-q*T)*N(d1)-K*exp(-r*T)*N(d2)`; put value is `K*exp(-r*T)*N(-d2)-S*exp(-q*T)*N(-d1)`. The normal CDF uses `math.erfc`, avoiding an external dependency. At expiry return intrinsic value; at zero volatility return the positive part of the appropriate difference of discounted asset and strike. Nonfinite and invalid inputs are rejected; extreme discount factors outside the representable range raise `ValueError`.
+
+Example: S=K=100, T=1, r=5%, q=2%, sigma=20% gives call 9.2270055082 and put 6.3300806275. Their difference equals `S*exp(-q*T)-K*exp(-r*T)`. Six test methods cover independent known prices, parity/bounds with negative rates and dividends, CRR agreement within 0.005, expiry/zero-volatility behavior, scale invariance, and invalid inputs.
+
+Assumptions: constant rates, volatility and dividend yield, European exercise, lognormal underlying, frictionless continuous-time model. No discrete dividends, smile calibration, transaction costs, or American exercise. Deep out-of-the-money values may underflow to zero; binary floating point cannot preserve arbitrarily small tail prices.
+
+### Yield-to-maturity solver
+
+`bond_yield.bond_price` and `solve_ytm` use face in currency units, nominal annual coupon and YTM decimals, maturity in years, and payment frequency 1, 2, 4, or 12. The dirty price is valued immediately after a coupon date, so accrued interest is zero. Maturity must have an integer number of payment periods. Coupons are nonnegative and redemption positive; therefore price decreases strictly with yield over `y > -m` and each positive price has a unique mathematical root.
+
+Solve `P=sum(CF_i/(1+y/m)^i)` using `x=log(1+y/m)`. The log-price is computed by log-sum-exp, and the x bracket expands until it contains the target. Bisection returns `y=m*expm1(x)` only when repricing the returned yield passes the requested relative price tolerance (default 1e-12). Exhausting 200 iterations or leaving the representable yield/price domain raises `ValueError`. This tolerance controls relative price error, not a promised number of yield digits. Supported coupon frequencies and regular schedules match the existing risk tool.
+
+Example: face 100, coupon 4%, maturity 5 years, semiannual payments, price 95 gives nominal annual YTM 5.1469293265% and repriced value 95.00000000001. Five test methods cover par yield, zero-coupon analytic yield, 16 independent price round trips across frequencies and yields, price monotonicity/scale invariance, and invalid/nonconvergent inputs.
+
+Limitations: no settlement calendars, odd coupons, accrued interest calculation, credit modeling, or embedded options. YTM is an internal discount rate, not a guaranteed realized return. Very extreme yields can be mathematically valid yet unrepresentable in binary floating point. Large schedules consume linear memory and each bisection step takes linear time.
+
+### Theory references and reproducibility
+
+Concept references: locally supplied `Derivatives_Topic10_Notes.tex`, Black-Scholes formula and dividend-yield adjustment; `FixedIncome_Topic1_Notes_BW.pdf`, PDF pages 35-37, YTM definition, inverse price/yield relationship and numerical inversion. Original materials remain private. Run `python demo.py` to reproduce sample results and `python -m unittest discover -v` for all 31 tests.
+
+## Foundation source mapping
 
 Concepts are informed by locally supplied study materials: `FixedIncome_Topic2_Notes_BW.pdf` (curve languages and bootstrap), `FixedIncome_Topic3_Notes_BW.pdf` (duration, DV01, convexity), and `Derivatives_Topic9_Notes.tex` (risk-neutral pricing, CRR trees, and early exercise). Materials are referenced by topic only and are not redistributed. Examples and code are original to this project; no course endorsement is implied.

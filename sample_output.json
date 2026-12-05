@@ -78,5 +78,14 @@
     "european_call": 10.440591259859085,
     "european_put": 5.563533709930993,
     "american_put": 6.08638274991637
+  },
+  "black_scholes": {
+    "call": 9.227005508154036,
+    "put": 6.330080627549918
+  },
+  "yield_solver": {
+    "target_dirty_price": 95,
+    "nominal_annual_ytm": 0.05146929326512345,
+    "repriced_price": 95.0000000000096
   }
 }
