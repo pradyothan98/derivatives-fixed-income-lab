@@ -87,5 +87,43 @@
     "target_dirty_price": 95,
     "nominal_annual_ytm": 0.05146929326512345,
     "repriced_price": 95.0000000000096
+  },
+  "option_greeks": {
+    "price": 9.227005508154036,
+    "delta": 0.586851146134764,
+    "gamma": 0.018950578755008718,
+    "vega_per_unit_volatility": 37.901157510017434,
+    "theta_per_year": -5.0893189139983335,
+    "rho_per_unit_rate": 49.45810910532236,
+    "vega_per_vol_point": 0.37901157510017436,
+    "theta_per_day_365": -0.013943339490406393,
+    "rho_per_rate_bp": 0.004945810910532236
+  },
+  "portfolio_bond_risk": {
+    "net_market_value": 9999.999999999998,
+    "gross_market_value": 9999.999999999998,
+    "dollar_duration": 44126.052785217085,
+    "dollar_convexity": 343312.5198176941,
+    "dv01_exact_bump": 4.41260584103361,
+    "shifted_net_market_value": 9890.748989784133,
+    "modified_duration": 4.412605278521709,
+    "convexity_years_squared": 34.33125198176941,
+    "dv01_derivative": 4.412605278521709,
+    "duration_estimated_pnl": -110.31513196304272,
+    "duration_convexity_estimated_pnl": -109.24228033861242,
+    "exact_pnl": -109.25101021586488,
+    "shift_bp": 25,
+    "positions": [
+      {
+        "quantity": 60,
+        "market_value": 6000.0,
+        "dv01_exact_bump": 1.1423186231229465
+      },
+      {
+        "quantity": 40,
+        "market_value": 3999.999999999998,
+        "dv01_exact_bump": 3.2702872179106635
+      }
+    ]
   }
 }

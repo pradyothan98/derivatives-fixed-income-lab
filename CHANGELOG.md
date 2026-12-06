@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-06
+
+- Added analytic European Black-Scholes Greeks with continuous dividend yield and explicit raw/scaled sensitivity units. Checks include finite differences for calls and puts, parity, a known numerical benchmark, and the pricing PDE.
+- Added signed bond portfolio aggregation of market value, duration, convexity, derivative/bump DV01, and exact versus approximate parallel-shift P&L. Near-zero net value preserves dollar risk without reporting unstable normalized duration.
+- Added 13 test methods (44 total passing locally), extended the synthetic demo/output, and documented roadmap pair 2.
+
 ## 2026-12-05
 
 - Added `black_scholes.py`: European calls and puts with continuous dividend yield, expiry and deterministic-volatility limits; validated by parity, bounds, known values, and an independent CRR tree.

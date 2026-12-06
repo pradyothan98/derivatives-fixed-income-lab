@@ -6,7 +6,7 @@ The daily cadence targets one derivatives addition and one fixed-income addition
 | --- | --- | --- | --- |
 | 0 | CRR European/American options | Bond risk and curve bootstrap foundation | Complete |
 | 1 | Black-Scholes with dividend yield and parity | YTM solver with price round trip | Complete (2026-12-05) |
-| 2 | Analytic Greeks checked by finite differences | Portfolio duration and DV01 aggregation |
+| 2 | Analytic Greeks checked by finite differences | Portfolio duration and DV01 aggregation | Complete (2026-12-06) |
 | 3 | Implied volatility solver with price bounds | Two-bond DV01 hedge and residual shocks |
 | 4 | Option payoff and profit strategies | Key-rate DV01 on a supplied curve |
 | 5 | Forward/futures fair value and carry | Repo financing, haircut, and funding stress |

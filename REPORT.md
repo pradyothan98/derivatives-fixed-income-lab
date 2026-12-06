@@ -52,6 +52,32 @@ Limitations: no settlement calendars, odd coupons, accrued interest calculation,
 
 Concept references: locally supplied `Derivatives_Topic10_Notes.tex`, Black-Scholes formula and dividend-yield adjustment; `FixedIncome_Topic1_Notes_BW.pdf`, PDF pages 35-37, YTM definition, inverse price/yield relationship and numerical inversion. Original materials remain private. Run `python demo.py` to reproduce sample results and `python -m unittest discover -v` for all 31 tests.
 
-## Foundation source mapping
+## Daily addition: 2026-12-06
+
+### Analytic European option Greeks
+
+`greeks.option_greeks` uses the same continuous rates, dividend yield, annual volatility and year-based maturity as `black_scholes`. It returns sensitivities per underlying unit. Maturity and volatility must be strictly positive; expiry and deterministic-volatility boundary Greeks are deliberately excluded. It reuses the price function's validation and rejects nonfinite numerical results.
+
+Let `A=S*exp(-q*T)`, `B=K*exp(-r*T)`, `phi` be standard-normal density, `N` its CDF, and `d1,d2` as defined in Black-Scholes. Call and put delta are `exp(-q*T)*N(d1)` and `-exp(-q*T)*N(-d1)`. Both have gamma `exp(-q*T)*phi(d1)/(S*sigma*sqrt(T))` and vega `A*phi(d1)*sqrt(T)`. Rho is `T*B*N(d2)` for calls and `-T*B*N(-d2)` for puts. Calendar theta is `-A*phi(d1)*sigma/(2*sqrt(T))-r*B*N(d2)+q*A*N(d1)` for calls, and `-A*phi(d1)*sigma/(2*sqrt(T))+r*B*N(-d2)-q*A*N(-d1)` for puts.
+
+Delta is price sensitivity per one currency unit of spot; gamma is its second derivative with respect to spot. Raw vega is per 1.0 decimal volatility, and raw rho per 1.0 decimal interest rate. Outputs additionally report vega per one volatility percentage point (`raw*0.01`), rho per rate basis point (`raw*0.0001`), and theta per ACT/365 day (`annual/365`). Calendar theta is the negative derivative with respect to remaining maturity; its daily value is a local approximation rather than exact one-day repricing. No contract multiplier or position size is applied.
+
+Six test methods validate known no-dividend call values; central finite differences of the independent price function for all five Greeks on calls/puts with and without dividends and negative rates; put-call Greek identities; the dividend-adjusted pricing PDE; unit conversions; and invalid or nonsmooth inputs. Derivative comparisons use explicit finite bumps and absolute tolerance 1e-6. Assumptions and numerical-tail limitations of the Black-Scholes pricer carry over; Greeks can grow sharply near expiry and zero volatility.
+
+### Portfolio bond risk
+
+`portfolio_risk.BondPosition` holds positive face amount, annual coupon/YTM decimals, years, payment frequency and signed quantity. Quantity counts bonds of that face; shorts use negative quantity. `aggregate_bond_risk` validates and prices each bond with the existing risk model, sums signed market values and dollar sensitivities, and reprices with `bond_yield.bond_price` after a common yield shift. The user must provide one currency and compatible valuation date; FX conversion and calendars are not modeled.
+
+For position value `V_i`, modified duration `D_i`, and convexity `C_i`, dollar duration is `sum(V_i*D_i)`, dollar convexity is `sum(V_i*C_i)`, and derivative DV01 is dollar duration times 0.0001. Exact central-bump DV01 sums each position's quantity times its +/-1 bp price half-gap. Portfolio normalized duration and convexity divide those dollar moments by net value, not gross value. For shorts the weights can be negative and normalized risks need not lie within the constituent range. If gross value is zero or `abs(net) <= 1e-12*gross`, normalized measures are `None`; dollar risk and P&L remain defined.
+
+For a decimal parallel yield change `dy`, duration P&L is `-dollar_duration*dy`, and the convexity correction adds `0.5*dollar_convexity*dy^2`. Exact P&L subtracts original net value from the summed repriced value. Shocks are in basis points (`25` means `0.0025`). This shifts each bond's own nominal YTM equally; it does not model a full spot-curve move, basis, spread, carry, or key-rate risk. The regular-coupon, option-free, coupon-date and positive-discount-domain assumptions of the underlying models apply, including the +/-1 bp DV01 domain requirement. Extreme floating-point results are rejected.
+
+Seven test methods cover single-position scaling, value-weighted duration/convexity, signed DV01 and P&L against independent direct repricing, nonzero dollar risk at zero net market value, offset and zero positions, improved convexity approximations for an all-long portfolio, and input rejection. A short book's convexity correction need not improve every approximation. The synthetic demo uses 60 two-year and 40 ten-year par bonds, face 100 each, 4% coupon/YTM, semiannual coupons and a +25 bp shift.
+
+### Theory mapping and reproducibility
+
+Private references consulted: `Derivatives_Slides_Topic12_Greeks.pdf`, pages 6-7 (delta), 12-14 (gamma), 18-20 (vega), 23-25 (theta/rho); and `FixedIncome_Topic3_Notes_BW.pdf`, section 4.1, Adding up a book (signed DV01 and value-weighted portfolio risk). Original course materials are not redistributed. All formulas and examples here are paraphrased or independently implemented. Reproduce all seven modules with `python demo.py` and run 44 test methods with `python -m unittest discover -v`.
+
+## Foundation source references
 
 Concepts are informed by locally supplied study materials: `FixedIncome_Topic2_Notes_BW.pdf` (curve languages and bootstrap), `FixedIncome_Topic3_Notes_BW.pdf` (duration, DV01, convexity), and `Derivatives_Topic9_Notes.tex` (risk-neutral pricing, CRR trees, and early exercise). Materials are referenced by topic only and are not redistributed. Examples and code are original to this project; no course endorsement is implied.
